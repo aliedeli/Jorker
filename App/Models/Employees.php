@@ -28,18 +28,30 @@ class Employees extends Models
     {
        
             if ($this->create($this->table, $this->allowedFields)) {
-                Arr::json(["success" => true, 'message' => "Employee created successfully."]);
+                Arr::json(["success" => true, 'message' => "تم إنشاء الموظف بنجاح."]);
             } else {
-                Arr::json(["success" => false, 'message' => "Failed to create employee."]);
+                Arr::json(["success" => false, 'message' => "فشل في إنشاء موظف."]);
             }
     }
     public function update()
     {
         if ($this->updata($this->table, $this->allowedFields  , 'EmployeeID=:EmployeeID', $this->primaryKey['EmployeeID']   )) {
-            Arr::json(["success" => true, 'message' => "Employee updated successfully."]);
+            Arr::json(["success" => true, 'message' => "تم تحديث الموظف بنجاح."]);
         } else {
-            Arr::json(["success" => false, 'message' => "Failed to update employee."]);
+            Arr::json(["success" => false, 'message' => "فشل تحديث بيانات الموظف."]);
         }   
     }
+        public function delete()
+    {
+        if($this->dele($this->table,'EmployeeID=:EmployeeID', $this->primaryKey['EmployeeID'] ))
+        {
+        Arr::json(['success'=>true,'message'=> 'تم حذف بنجاح ']);
+
+        }else{
+             Arr::json(['success'=>false,'message'=> ' فشل حذف']);
+        }   
+    }
+
+
 
 }

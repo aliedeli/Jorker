@@ -60,7 +60,7 @@
                 </div>
             </div>
             <div class="button">
-                <button type="button" id="Cloes" class="btn btn-outline">إلغاء</button>
+                <button type="button" id="Cloes"  class="Cloes btn btn-outline">إلغاء</button>
                 <button type="submit" class="btn hover-primary">حفظ</button>
             </div>
 

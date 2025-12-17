@@ -64,7 +64,24 @@ FormSendData('ware','only').then(data=>{
 FromData.addEventListener('submit',e=>{
     e.preventDefault()
     FormSendData('employees','insert',null,FromData).then(data=>{
-        console.log(data)
+        if(data.success)
+                 {
+                      FromData.querySelectorAll('input').forEach(e=>e.value='')
+                      getdata()
+                           message.classList.add('success')
+                                  message.innerHTML='<span>'+ data.message +'</span>'
+                                  setTimeout(()=>{
+                                      message.classList.remove('success')  
+                                      
+                                   } ,1000)
+                 }else{
+                   message.classList.add('warning')
+                                  message.innerHTML='<span>'+ data.message +'</span>'
+                                  setTimeout(()=>{
+                                      message.classList.remove('warning')  
+                                      
+                                   } ,1000)
+                 }
     })
 })
 
@@ -123,10 +140,71 @@ class Employees{
     }
     update()
     {
-
+       let boxEdit= Boxemployes.cloneNode(true)
+       boxEdit.classList.add('active')
+       boxEdit.querySelector('.title').innerHTML=`
+       <h2>
+            تعديل على بيانات   موظف 
+        </h2>
+               <samp>املأ بيانات الموظفين بدقة — الحقول التي تحمل علامة * إلزامية.</samp>
+       `
+    let from =boxEdit.querySelector('form')
+    from.querySelector('[name="FullName"]').value=this.FullName
+    from.querySelector('[name="Email"]').value=this.Email
+    from.querySelector('[name="Phone"]').value=this.Phone
+    from.querySelector('[name="HireDate"]').value=this.HireDate
+    let Cloes=from.querySelector('.Cloes')
+     Boxemployes.parentElement.appendChild(boxEdit)
+     from.addEventListener('submit',e=>{
+        e.preventDefault()
+         FormSendData('employees','update',[{EmployeeID:this.EmployeeID}],from).then(data=>{
+        if(data.success)
+                 {
+                      FromData.querySelectorAll('input').forEach(e=>e.value='')
+                      getdata()
+                           message.classList.add('success')
+                                  message.innerHTML='<span>'+ data.message +'</span>'
+                                  setTimeout(()=>{
+                                      message.classList.remove('success')  
+                                      
+                                   } ,1000)
+                 }else{
+                   message.classList.add('warning')
+                                  message.innerHTML='<span>'+ data.message +'</span>'
+                                  setTimeout(()=>{
+                                      message.classList.remove('warning')  
+                                      
+                                   } ,1000)
+                 }
+    })
+     })
+    Cloes.addEventListener('click',e=>{
+        boxEdit.remove()
+        })
     }
     dele()
     {
+         FormSendData('employees','delete',[{EmployeeID:this.EmployeeID}],null).then(data=>{
+             if(data.success)
+                 {
+                      FromData.querySelectorAll('input').forEach(e=>e.value='')
+                      getdata()
+                           message.classList.add('success')
+                                  message.innerHTML='<span>'+ data.message +'</span>'
+                                  setTimeout(()=>{
+                                      message.classList.remove('success')  
+                                      
+                                   } ,1000)
+                 }else{
+                   message.classList.add('warning')
+                                  message.innerHTML='<span>'+ data.message +'</span>'
+                                  setTimeout(()=>{
+                                      message.classList.remove('warning')  
+                                      
+                                   } ,1000)
+                 }
+    })
+     
 
     }
 }
