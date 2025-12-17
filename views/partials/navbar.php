@@ -1,0 +1,14 @@
+  <div class="sidebar">
+    <h2><?=env('APP_NAME')?></h2>
+    <a href="/">🏠 الرئيسية</a>
+    <a href="/products">🛒 المنتجات</a>
+    <a href="/category"> 🛒 التصنيفات</a>
+    <a href="/supplier">👥 الموردين </a>
+    <a href="/customers">👥 العملاء</a>
+    <a href="/orders">📦 الطلبات</a>
+    <a href="#">🏢 المخزون</a>
+    <a href="/employees">👨‍💼 الموظفين</a>
+    <a href="/users">👨‍💼 المستخدم</a>
+    <a href="#">📊 التقارير</a>
+    <div class="logout"><a href="?out">🔓 تسجيل الخروج</a></div>
+  </div>

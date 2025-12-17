@@ -1,0 +1,32 @@
+*,*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+
+}
+:root{
+     --primary-color: #1e3a8a;
+      --primary-light: #3b82f6;
+      --secondary-color: #6b7280;
+      --background-color: #f9fafb;
+      --card-bg: #ffffff;
+      --border-color: #e5e7eb;
+      --text-color: #111827;
+      --text-light: #6b7280;
+      --success-color: #10b981;
+      --warning-color: #f59e0b;
+      --danger-color: #ef4444;
+      --shadow-color: rgba(0, 0, 0, 0.1);
+        /* 🚨 ألوان التحذير والتنبيهات */
+  --success-color: #10b981;   /* أخضر للتأكيد أو النجاح */
+  --warning-color: #f59e0b;   /* أصفر للتنبيهات */
+  --danger-color: #ef4444;    /* أحمر للأخطاء أو الحذف */
+}
+ body {
+      margin: 0;
+      font-family: "Cairo", sans-serif;
+      background-color: var(--background-color);
+      color: var(--text-color);
+      display: flex;
+      height: 100vh;
+    }

@@ -1,0 +1,101 @@
+    .main {
+      flex: 1;
+      padding: 25px;
+      overflow-y: auto;
+      position: relative;
+     .header h1 {
+      font-size: 22px;
+      color: var(--primary-color);
+    }
+    .message{
+    
+      width: 600px;
+      height:50px;
+      position: absolute;
+      top: 35%;
+      left: 25%;
+      color: var( --text-color);
+      border-radius: 15px;
+      box-shadow: 1px 1px 3px 0px var( --shadow-color);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      visibility: hidden;
+      opacity: 0;
+      z-index: -1;
+      &.success{
+      visibility: visible;
+      opacity: 1;
+      z-index: 100;
+        background-color:var(--success-color);
+      }
+      &.warning{
+        visibility: visible;
+        opacity: 1;
+        z-index: 10;
+        background-color:var(--warning-color);
+      }
+      spne{
+        font: 1.5em sans-serif;
+       
+      }
+
+    }
+    }
+
+  .pagination {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    background-color: #1e1e1e;
+    padding: 8px 12px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
+
+.pagination button {
+    background: #333;
+    color: #fff;
+    border: 1px solid #444;
+    padding: 6px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.pagination span {
+    color: #ccc;
+    font-size: 14px;
+    padding: 0 6px;
+}
+td > .status-active {
+  background-color: #1e3a8a;
+  color: #ffffff;
+  padding: 10px 14px;
+  font-weight: 600;
+  border-radius: 6px;
+  text-align: center;
+}
+// .status-active {
+//   background-color: #1e3a8a;
+//   color: #ffffff;
+//   padding: 8px 16px;
+//   border-radius: 8px;
+//   font-size: 14px;
+//   font-weight: 700;
+//   display: inline-flex;
+//   align-items: center;
+  
+//   box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+//   animation: pulseActive 1.8s infinite ease-in-out;
+// }
+
+/* نبض خفيف يعطي انطباع حالة نشطة */
+@keyframes pulseActive {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.05); opacity: 0.9; }
+  100% { transform: scale(1); opacity: 1; }
+}

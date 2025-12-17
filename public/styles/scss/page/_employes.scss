@@ -1,0 +1,23 @@
+.box-items{
+    &.employes{
+        gap: 30px;
+        padding: 1%;
+        width: 80%;
+        height: 100%;
+        form{
+            
+           .grid{
+            width: 100%;
+            gap: 30px;
+            .row{
+              display: flex;
+              justify-content: center;
+              align-items: center;
+              .input{
+                width: 100%;
+              }
+            }
+           }
+        }
+    }
+}

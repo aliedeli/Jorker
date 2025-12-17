@@ -1,0 +1,43 @@
+.btn {
+  padding: 12px 24px;
+  background-color: #4CAF50;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+  display: inline-block;
+}
+
+
+.btn:hover {
+  background-color: #43a047;
+}
+.btn-primary {
+  background-color: #1e88e5;
+}
+
+.btn-primary:hover {
+  background-color: #1565c0;
+}
+
+.btn-outline {
+  background: transparent;
+  border: 2px solid #333;
+  color: #333;
+}
+
+.btn-outline:hover {
+  background: #333;
+  color: #fff;
+}
+.btn-sm {
+  padding: 8px 16px;
+  font-size: 14px;
+}
+
+.btn-lg {
+  padding: 16px 32px;
+  font-size: 18px;
+}

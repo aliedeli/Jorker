@@ -1,0 +1,18 @@
+@use 'controller/color';
+@use 'controller/button';
+
+
+@use 'layout/navbar';
+@use 'layout/main';
+
+
+
+@use 'page/home';
+@use 'page/login';
+@use 'page/users';
+@use 'page/product';
+@use 'page/category';
+@use 'page/Supplier';
+@use 'page/customers';
+@use 'page/order';
+@use 'page/employes'
