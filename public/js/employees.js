@@ -48,7 +48,7 @@ function getdata()
     })
 }
 FormSendData('ware','only').then(data=>{
-    console.log(data)
+    
     if(Array.isArray(data) && data.length > 0)
     {
         selectWare.innerHTML=''
@@ -153,6 +153,26 @@ class Employees{
     from.querySelector('[name="Email"]').value=this.Email
     from.querySelector('[name="Phone"]').value=this.Phone
     from.querySelector('[name="HireDate"]').value=this.HireDate
+    let select =from.querySelector('select')
+        FormSendData('ware','only').then(data=>{
+  
+    if(Array.isArray(data) && data.length > 0)
+    {
+        select.innerHTML=''
+        data.forEach(e=>{
+            let option=document.createElement('option')
+                option.value=e.WarehouseID
+                option.innerHTML=e.WarehouseName
+                if(e.WarehouseID == this.WarehouseID)
+                {
+                    option.selected=true
+                }
+                select.appendChild(option)
+            
+        })
+    }
+})
+
     let Cloes=from.querySelector('.Cloes')
      Boxemployes.parentElement.appendChild(boxEdit)
      from.addEventListener('submit',e=>{

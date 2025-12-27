@@ -38,6 +38,24 @@ if (form instanceof HTMLFormElement) {
         xhr.send(formdata);
     });
 }
+const toggle = document.getElementById("darkModeToggle");
+
+
+if (localStorage.getItem("theme") === "dark") {
+  document.body.classList.add("dark");
+  toggle.checked = true;
+}
+
+toggle.addEventListener("change", () => {
+  document.body.classList.toggle("dark");
+
+  if (document.body.classList.contains("dark")) {
+    localStorage.setItem("theme", "dark");
+  } else {
+    localStorage.setItem("theme", "light");
+  }
+});
+
 export class paginationView
 {
     constructor()
@@ -100,9 +118,7 @@ export class paginationView
     }
     }
 
-// console.log(getData[0].getAttribute('data-data'))
 
-// Explicit named export (file is an ES module)
 export function primaryID()
 {
     let id= new Date().getTime()

@@ -22,7 +22,6 @@
    $url1 = explode("?", $url)[0];
    
   $url1!= 'login' ?include base_path() . 'views/partials/navbar.php':'';
-  
 
   ?>
 <div class="main">

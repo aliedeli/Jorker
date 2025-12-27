@@ -29,4 +29,13 @@
       color: var(--text-color);
       display: flex;
       height: 100vh;
-    }
+ }
+ body.dark{
+
+  --background-color:#000814;
+  --card-bg:#111827;
+  --text-color:#ffff;
+  --primary-color: #111c38;
+   
+
+ }

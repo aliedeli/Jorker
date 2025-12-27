@@ -1,4 +1,12 @@
   <div class="sidebar">
+<div class="mode-toggle">
+  <input type="checkbox" id="darkModeToggle">
+  <label for="darkModeToggle" class="toggle">
+    <span class="icon sun">☀</span>
+    <span class="icon moon">🌙</span>
+  </label>
+</div>
+
     <h2><?=env('APP_NAME')?></h2>
     <a href="/">🏠 الرئيسية</a>
     <a href="/products">🛒 المنتجات</a>
