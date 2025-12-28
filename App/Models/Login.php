@@ -37,7 +37,8 @@ class Login extends Models
                 Session()->Username=$resolve[0]['Username'];
                 Session()->EmployeeID=$resolve[0]["EmployeeID"];
               
-                $this->updata($this->table, ['LastLogin' => date('Y-m-d H:i:s'),'IsActive' => true] ,'UserID=:UserID',$resolve[0]['UserID']);
+                $this->updata($this->table , ['LastLogin' => date('Y-m-d H:i:s'),'IsActive' => 1] ,'UserID=:UserID',$resolve[0]['UserID']);
+                $this->updata('Employees' , ['IsActive' => 1] ,'EmployeeID=:EmployeeID',$resolve[0]['EmployeeID']);
 
             }else{
                  Arr::json(['status'=> false,'message'=> ' اسم المستخدم 

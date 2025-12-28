@@ -110,6 +110,7 @@ class Session extends SessionHandler
        {
       
           app()->models->updata('Users',["IsActive"=>false],'UserID=:UserID',$this->UserID);
+         app()->models->updata('Employees',["IsActive"=>false],'EmployeeID=:EmployeeID',$this->EmployeeID);
             self::stop();
              header('Location: /login');
            

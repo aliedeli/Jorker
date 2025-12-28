@@ -1,6 +1,40 @@
 import { FormSendData ,message   } from './main.js';
 const Tbody=document.getElementById('tbody')
+const boxUsers=document.getElementById('addUsersBox');
+const btnAddUsers=document.getElementById('addUsers');
+const username=document.getElementById('username');
+const textUsername=document.getElementById('text-username');
+const btnClose=document.getElementById('Cloes');
+btnClose.addEventListener('click',()=>{
+	boxUsers.classList.remove('active')
+})
+btnAddUsers.addEventListener('click',()=>{
+	boxUsers.classList.add('active')
+})
+username.addEventListener('focusin',()=>{
+	textUsername.style.color='black'
+	textUsername.innerHTML='يجب أن يكون اسم المستخدم فريدًا.'
+})
+username.addEventListener('focusout',(e)=>{
+	const valueUsername=e.target.value.trim();
+	if(valueUsername.length>0){
+		console.log(valueUsername)
+		FormSendData('user','checkUsername',[{userName:valueUsername}]).then(data=>{
+			if(data.success)
+				{
+					textUsername.style.color='green'
+					textUsername.innerHTML=data.message
+				}else{
+					textUsername.style.color='red'
+					textUsername.innerHTML=data.message
+				}
+		})
+	}
+})
+
 // Example usage of the imported `FormSendDate` function
+
+
 
 FormSendData('user','write').then(data => {
 	Tbody.innerHTML='';
@@ -36,10 +70,11 @@ class Users
 		this.FullName=data.FullName
 		this.Email=data.Email
 		this.index=index;
-		console.log(data)
+		
 	}
 	innerHTML()
 	{
+		
 		let tr =document.createElement('tr')
 			tr.innerHTML=`
 					<td>${this.Username}</td>
@@ -62,6 +97,10 @@ class Users
 		td.appendChild(btndele)
 		tr.appendChild(td)
 			Tbody.appendChild(tr)
+
+	}
+	update()
+	{
 
 	}
 }

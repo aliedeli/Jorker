@@ -11,6 +11,7 @@ Session()->start();
 
 ?>
   <div class="container">
+     <?php include view_path(). '/partials/users.php' ?>
             <div class="main">
                     <div class="search">
                         <div class="input">

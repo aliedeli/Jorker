@@ -476,6 +476,25 @@ canvas {
   box-shadow: 0 6px 18px rgba(244, 67, 54, 0.12);
 }
 
+.box-items.addUsers {
+  width: 80%;
+}
+.box-items.addUsers .grid .row {
+  height: 60px;
+}
+.box-items.addUsers .grid .row:nth-child(2) {
+  width: 100%;
+}
+.box-items.addUsers .grid .row:nth-child(2) .input {
+  width: 100%;
+}
+.box-items.addUsers .grid .row .input {
+  width: 100%;
+}
+.box-items.addUsers .grid .row .input .value input {
+  width: 100%;
+}
+
 /* small-screen adjustments */
 @media (max-width: 640px) {
   .container .main .search {
@@ -675,7 +694,7 @@ tr:hover {
 .box-items form .grid .row .input .text .value {
   width: 80%;
 }
-.box-items form .grid .row input[type=text], .box-items form .grid .row input[type=number][type=date], .box-items form .grid .row select, .box-items form .grid .row textarea {
+.box-items form .grid .row input[type=text], .box-items form .grid .row input[type=number], .box-items form .grid .row input[type=password], .box-items form .grid .row input[type=date], .box-items form .grid .row select, .box-items form .grid .row textarea {
   width: 100%;
   padding: 10px 12px;
   border: 1px solid #e6e9ef;

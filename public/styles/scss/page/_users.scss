@@ -109,6 +109,37 @@ $input-focus: rgba(33,150,243,0.18);
         box-shadow: 0 6px 18px rgba(244,67,54,0.12);
     }
 }
+.box-items{
+    &.addUsers{
+    width: 80% ;
+   
+    .grid{
+        .row{
+            height: 60px;
+            &:nth-child(2)
+            {
+                width: 100%;
+                  .input{
+                    width: 100%;
+                  }
+
+            }
+            .input{
+                width: 100%;
+                
+                .value{
+                    input{
+                        width: 100%;
+                    }
+                }
+
+            }
+        }
+    }
+
+}
+
+}
 
 /* small-screen adjustments */
 @media (max-width: 640px) {
