@@ -16,5 +16,15 @@ class Hash
     {
         return password_verify($value, $hashedValue);
     }
+    public static function check($value)
+    {
+    
+        if(strlen($value) >50){
+ 
+                return $value;
+        }else{
+           return self::make($value);
+        }
+    }
     
 }

@@ -27,7 +27,7 @@
             كلمة المرور 
         </div>
         <div class="value">
-            <input type="password" name="Password" id="" placeholder="كلمة المرور" required>
+            <input type="password" name="Password" id="Password" placeholder="كلمة المرور" required>
         </div>
      </div>
     </div>
@@ -37,7 +37,7 @@
                نبذة عن المستخدم
             </div>
             <div class="value">
-                <textarea name="Salt" id="" cols="100" rows="2"></textarea>
+                <textarea name="Salt" id="Salt" cols="100" rows="2"></textarea>
             </div>
             </div>
         </div>
@@ -48,9 +48,7 @@
                       دور المستخدم
                     </div>
                     <div class="value">
-                        <select name="WarehouseID" id="ware">
-                            <option value=""> </option>
-                        </select>
+                        <input type="text" name="Role" id="Role" required>
                     </div>
                 </div>
             </div>

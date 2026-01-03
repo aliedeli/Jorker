@@ -2,6 +2,7 @@ import { FormSendData ,message   } from './main.js';
 const Tbody=document.getElementById('tbody')
 const boxUsers=document.getElementById('addUsersBox');
 const btnAddUsers=document.getElementById('addUsers');
+const FormData=boxUsers.querySelector('form');
 const username=document.getElementById('username');
 const textUsername=document.getElementById('text-username');
 const btnClose=document.getElementById('Cloes');
@@ -10,6 +11,7 @@ btnClose.addEventListener('click',()=>{
 })
 btnAddUsers.addEventListener('click',()=>{
 	boxUsers.classList.add('active')
+	
 })
 username.addEventListener('focusin',()=>{
 	textUsername.style.color='black'
@@ -33,9 +35,17 @@ username.addEventListener('focusout',(e)=>{
 })
 
 // Example usage of the imported `FormSendDate` function
+FormData.addEventListener('submit',(e)=>{
+	e.preventDefault();
+	FormSendData('user','create',null,FormData).then(data=>{
+		console.log(data)
+	})
+});
 
+getdate()
 
-
+function getdate()
+{
 FormSendData('user','write').then(data => {
 	Tbody.innerHTML='';
 	if(data.success){
@@ -54,7 +64,7 @@ FormSendData('user','write').then(data => {
 	}
 
 })
-
+}
 
 class Users
 {
@@ -63,6 +73,7 @@ class Users
 		this.UserID=data.UserID
 		this.Username=data.Username
 		this.Password=data.Password
+		this.EmployeeID=data.EmployeeID
 		this.Salt=data.Salt
 		this.Role=data.Role
 		this.IsActive=data.IsActive
@@ -97,10 +108,106 @@ class Users
 		td.appendChild(btndele)
 		tr.appendChild(td)
 			Tbody.appendChild(tr)
+		btnEdit.addEventListener('click',()=>{this.update(this)})
+		btndele.addEventListener('click',()=>{
+			if(confirm(`هل أنت متأكد من حذف المستخدم ${this.Username} ؟`)){
+				FormSendData('user','delete',[{UserID:this.UserID,EmployeeID:this.EmployeeID}]).then(data=>{
+					if(data.success){
+						message.classList.add('success')
+						message.innerHTML='<span>'+ data.message +'</span>'
+						getdate()
+						setTimeout(()=>{
+							message.classList.remove('success')
+							} ,1000)
+					}else{
+						message.classList.add('error')
+						message.innerHTML='<span>'+ data.message +'</span>'
 
+						setTimeout(()=>{
+							message.classList.remove('error')	
+						 }
+						 ,1000)
+					}
+				})
+			}
+		})
 	}
 	update()
 	{
+		let userUdate=boxUsers.cloneNode(true)
+		
+		boxUsers.parentElement.appendChild(userUdate)
+		userUdate.classList.add('active')
+		const btnCloseUpdate=userUdate.querySelector('.Cloes')
+		btnCloseUpdate.addEventListener('click',()=>{
+			userUdate.classList.remove('active')
+			userUdate.remove()
+		})
+		userUdate.querySelector('.title').innerHTML=`
+	   <h2>
+			تعديل على بيانات  المستخدم ${this.Username}
+		</h2>
+	   `
+		const From=userUdate.querySelector('form');
+		From.username.value=this.Username
+		From.Password.value=this.Password
+		From.Role.value=this.Role
+		From.Salt.value=this.Salt
+		From.username.addEventListener('focusin',()=>{
+			const textUsername=userUdate.querySelector('#text-username');
+			textUsername.style.color='black'
+			textUsername.innerHTML='يجب أن يكون اسم المستخدم فريدًا.'
+		})
+		From.username.addEventListener('focusout',(e)=>{
+			const valueUsername=e.target.value.trim();	
+			if(valueUsername.length>0 && valueUsername!=this.Username){
+				const textUsername=userUdate.querySelector('#text-username');
+				console.log(valueUsername)
+				FormSendData('user','checkUsername',[{userName:valueUsername}]).then(data=>{
+					if(data.success)
+						{
+							textUsername.style.color='green'
+							textUsername.innerHTML=data.message
+						}else{
+							textUsername.style.color='red'
+							textUsername.innerHTML=data.message
+						}	
+				})
+			}
+		})
+		
+		From.addEventListener('submit',(e)=>{
+			e.preventDefault();
+			const formData=new FormData(From);
+			const userData={};
+			formData.forEach((value,key)=>{
+				userData[key]=value;
+			})
+			userData['UserID']=this.UserID;
+			userData['EmployeeID']=this.EmployeeID;
+	
 
+				
+			FormSendData('user','update',[userData]).then(data=>{
+			
+				if(data.success){
+					message.classList.add('success')
+					message.innerHTML='<span>'+ data.message +'</span>'
+					getdate()
+					setTimeout(()=>{
+						message.classList.remove('success')  
+						
+					 } ,1000)
+				}else{
+					message.classList.add('error')
+					message.innerHTML='<span>'+ data.message +'</span>'
+					setTimeout(()=>{
+						message.classList.remove('error')	
+						userUdate.classList.remove('active')
+						userUdate.remove()
+					 } ,1000)
+				}
+			})
+		})
 	}
 }
