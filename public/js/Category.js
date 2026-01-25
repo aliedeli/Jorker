@@ -50,7 +50,7 @@ in_search.addEventListener('input',e=>{
         FormSendData('cat','search',[{
             name:e.target.value
         }]).then(data=>{
-    if(Array.isArray(data))
+    if(Array.isArray(data) && data.length > 0)
     {
         Tbody.innerHTML=''
         data.forEach((e,i)=>{
@@ -64,16 +64,30 @@ in_search.addEventListener('input',e=>{
                 items.button()
                 items.displayPage()
         })
+    }else{
+        getData()
+         message.classList.add('warning')
+                                  message.innerHTML='<span>'+'لا توجد بيانات' +'</span>'
+                                  setTimeout(()=>{
+                                      message.classList.remove('warning')  
+                                      
+                                   } ,1000)
     }
         })
     }else{
+         message.classList.add('warning')
+                                  message.innerHTML='<span>'+'لا توجد بيانات' +'</span>'
+                                  setTimeout(()=>{
+                                      message.classList.remove('warning')  
+                                      
+                                   } ,1000)
         getData()
     }
 })
 
 
  getData()
-export function getData()
+ function getData()
 {
     FormSendData('cat','write').then(data=>{
         data.forEach((e,i) => {

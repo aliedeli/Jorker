@@ -9,6 +9,62 @@ const btnClose=document.getElementById('Close')
 const btnEditClose=document.getElementById('Edit-Close')
 const Tbody=document.getElementById('tbody')
 const  in_search=document.getElementById('in-search')
+const select_cat=document.getElementById('select-cat')
+const  items={
+    Category:select_cat.value
+    
+}
+
+	FormSendData('cat','write').then(data=>{
+       
+       if(Array.isArray(data) && data.length > 0)
+    {
+       select_cat.innerHTML=''
+        let option=document.createElement('option')
+            option.value='all'
+            option.innerHTML='جميع التصنيفات'
+            select_cat.appendChild(option)
+        data.forEach(e=>{
+            let option=document.createElement('option')
+                option.value=e.CatID
+                option.innerHTML=e.CatName
+					
+                select_cat.appendChild(option)
+        }
+        )
+    }
+    })
+
+select_cat.addEventListener('change',e=>{
+    
+    if(e.target.value !='')
+    {
+        items.Category=e.target.value
+        FormSendData('items','filter',[{
+            catID:e.target.value
+        }]).then(data=>{
+            
+    if(Array.isArray(data))
+    {
+        Tbody.innerHTML=''
+        data.forEach((e,i)=>{
+            let items=new pagination(e,i)
+                items.array=data
+                items.hasNext=document.getElementById('next')
+                items.hasPrev=document.getElementById('prev')
+                items.body=Tbody
+                items.itemsPage=8
+                items.pageinfo=document.getElementById('page-info')
+                items.button()
+                items.displayPage()
+        })
+    }
+        })
+    }else{
+        getdata()
+    }
+})
+
 
  getdata()
 
@@ -81,8 +137,10 @@ FormData.addEventListener('submit',(e)=>{
 in_search.addEventListener('input',e=>{
     if(e.target.value !='')
     {
-        FormSendData('items','search',[{
+        if(items.Category =='all'){
+                        FormSendData('items','getone',[{
             ProductName:e.target.value
+            
         }]).then(data=>{
     if(Array.isArray(data))
     {
@@ -100,6 +158,30 @@ in_search.addEventListener('input',e=>{
         })
     }
         })
+        }else{
+        FormSendData('items','search',[{
+            ProductName:e.target.value
+            ,Category:items.Category
+            
+        }]).then(data=>{
+    if(Array.isArray(data))
+    {
+        Tbody.innerHTML=''
+        data.forEach((e,i)=>{
+            let items=new pagination(e,i)
+                items.array=data
+                items.hasNext=document.getElementById('next')
+                items.hasPrev=document.getElementById('prev')
+                items.body=Tbody
+                items.itemsPage=8
+                items.pageinfo=document.getElementById('page-info')
+                items.button()
+                items.displayPage()
+        })
+    }
+        })
+        }
+
     }else{
         getdata()
     }

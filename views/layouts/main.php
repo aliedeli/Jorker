@@ -7,7 +7,7 @@
     <!-- <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.1/css/bulma.min.css"> -->
     <link rel="stylesheet" href="styles/scss/main.css">
     <link rel="stylesheet" href="styles/scss/all.min.css">
-    <link rel="shortcut icon" href="🛒" type="image/x-icon">
+    <link rel="shortcut icon" href="<?= env('APP_FAVICON') ?>" type="image/x-icon">
     <script src="js/all.min.js"></script>
     <script type="module" src="js/main.js"></script>
   <meta http-equiv="X-UA-Compatible" content="IE=7">

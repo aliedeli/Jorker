@@ -14,7 +14,7 @@ class Application
     public Route $route;
     public Request $request;
     public Response $response;
-    public Session $session;
+
     public Models $models;
    
     public Post $post;

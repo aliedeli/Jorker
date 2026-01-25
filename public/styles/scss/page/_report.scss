@@ -1,0 +1,142 @@
+.Report-page{
+    padding: 24px;
+    background: var(--background-color);
+    width: 100%;
+    min-height: calc(100vh - 80px);
+     h1 {
+      color: var(--primary-color);
+      margin-bottom: 16px;
+    }
+
+    /* الفلاتر */
+    .filters {
+      background: var(--card-bg);
+      border: 1px solid var(--border-colorr);
+      border-radius: 12px;
+      padding: 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 6px var( --shadow-color);
+    }
+
+    .filters label {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .filters input,
+    .filters select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-colorr);
+      font-size: 14px;
+    }
+
+    .filters button {
+      background: var(--primary-color);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      align-self: end;
+    }
+
+    .filters button:hover {
+      background: var(--primary-light);
+    }
+
+    /* البطاقات */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-colorr);
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 4px 6px var( --shadow-color);
+      text-align: center;
+    }
+
+    .card h3 {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--primary-color);
+    }
+
+    /* الرسم البياني */
+    .chart-box {
+      background: var(--card-bg);
+      border: 1px solid var(--border-colorr);
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 4px 6px var( --shadow-color);
+      margin-bottom: 24px;
+    }
+
+    /* الجدول */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--card-bg);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 6px var( --shadow-color);
+    }
+
+    th {
+      background: var(--primary-color);
+      color: #fff;
+      padding: 12px;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-colorr);
+      text-align: center;
+      font-size: 14px;
+    }
+
+    tr:hover td {
+      background: #eef2ff;
+    }
+
+    .status-active {
+      background: var(--success-color);
+      color: var(--text-color);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-weight: 700;
+      display: inline-block;
+    }
+
+    .status-inactive {
+      background: var(--danger);
+      color:var(--text-color);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-weight: 700;
+      display: inline-block;
+    }
+}
+
+   

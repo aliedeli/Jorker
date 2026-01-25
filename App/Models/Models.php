@@ -134,15 +134,15 @@ class Models extends Database
             return false;
         }
     }
-    public function where($table, $where)
+    public function where($table, $where , $whereva='')
     {   
         $sql= 'SELECT * FROM '. $table  .' WHERE ';
            
             foreach($where as $key => $value) 
             {
-                $sql.=  $key .' LIKE   :'. $key . ' OR ';
+                $sql.=  $key .' LIKE   :'. $key . "  $whereva ";
             }
-            $sql= trim($sql ,' OR ');
+            $sql= trim($sql , $whereva);
          
              $this->query($sql);
              foreach($where as $key => $value)

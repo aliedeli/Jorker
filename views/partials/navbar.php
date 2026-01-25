@@ -14,9 +14,9 @@
     <a href="/supplier">👥 الموردين </a>
     <a href="/customers">👥 العملاء</a>
     <a href="/orders">📦 الطلبات</a>
-    <a href="#">🏢 المخزون</a>
+    <a href="/warehouses">🏢 المخزون</a>
     <a href="/employees">👨‍💼 الموظفين</a>
     <a href="/users">👨‍💼 المستخدم</a>
-    <a href="#">📊 التقارير</a>
+    <a href="/report">📊 التقارير</a>
     <div class="logout"><a href="?out">🔓 تسجيل الخروج</a></div>
   </div>

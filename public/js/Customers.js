@@ -81,7 +81,7 @@ in_search.addEventListener('input',e=>{
         FormSendData('cust','search',[{
             CustomerName:e.target.value
         }]).then(data=>{
-    if(Array.isArray(data))
+    if(Array.isArray(data) && data.length > 0)
     {
         Tbody.innerHTML=''
         data.forEach((e,i)=>{
@@ -95,9 +95,23 @@ in_search.addEventListener('input',e=>{
                 items.button()
                 items.displayPage()
         })
+    }else{
+         message.classList.add('warning')
+                                  message.innerHTML='<span>'+'لا توجد بيانات' +'</span>'
+                                  setTimeout(()=>{
+                                      message.classList.remove('warning')  
+                                      
+                                   } ,1000)
+            getdata()
     }
         })
     }else{
+         message.classList.add('warning')
+                                  message.innerHTML='<span>'+'لا توجد بيانات' +'</span>'
+                                  setTimeout(()=>{
+                                      message.classList.remove('warning')  
+                                      
+                                   } ,1000)
         getdata()
     }
 })

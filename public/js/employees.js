@@ -6,12 +6,16 @@ const Boxemployes=document.querySelector('.employes')
 const FromData=Boxemployes.querySelector('form')
 const btnCloes=document.getElementById('Cloes')
 const selectWare=document.getElementById('ware')
+const inSearch=document.getElementById('in-search')
+
+
 btnAddEmpoyees.addEventListener('click',e=>{
     if(Boxemployes.classList.contains('active'))
     {
         Boxemployes.classList.remove('active')
     }else{
          Boxemployes.classList.add('active')
+         
     }
 })
 btnCloes.addEventListener('click',e=>{
@@ -84,7 +88,45 @@ FromData.addEventListener('submit',e=>{
                  }
     })
 })
-
+inSearch.addEventListener('input',e=>{
+    let search=e.target.value.trim()
+    if(search !== '')
+    {
+        FormSendData('employees','search',[{FullName:search}]).then(data=>{
+             if(Array.isArray(data) && data.length > 0)
+            {
+                Tbody.innerHTML=''
+                data.forEach((e,i)=>{
+                    let items=new pagination(e,i)
+                        items.array=data
+                        items.hasNext=document.getElementById('next')
+                        items.hasPrev=document.getElementById('prev')
+                        items.body=Tbody
+                        items.itemsPage=10
+                        items.pageinfo=document.getElementById('page-info')
+                        items.button()
+                        items.displayPage()
+                })
+            }else{
+                 message.classList.add('warning')
+                                  message.innerHTML='<span>'+'لا توجد بيانات' +'</span>'
+                                  setTimeout(()=>{
+                                      message.classList.remove('warning')  
+                                      
+                                   } ,1000)
+              getdata()
+            }   
+        })
+    }else{
+           message.classList.add('warning')
+                                  message.innerHTML='<span>'+'لا توجد بيانات' +'</span>'
+                                  setTimeout(()=>{
+                                      message.classList.remove('warning')  
+                                      
+                                   } ,1000)
+        getdata()
+    }
+})
 class pagination extends View{
 
      set(data,index)

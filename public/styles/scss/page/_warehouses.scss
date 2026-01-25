@@ -1,0 +1,30 @@
+.box-items{
+    &.Warehouse{
+        width: 60%;
+       // height: 100%;
+       form{
+       margin-top: 10px;
+      
+       }
+        .grid{
+            padding: 10px;
+           
+            .row{
+                
+                &:nth-child(2)
+                {
+                    .input{
+                        width: 90%;
+
+                    }
+                }
+                .input{
+                    width: 90%;
+
+                }
+            }
+        }
+    
+
+}
+}

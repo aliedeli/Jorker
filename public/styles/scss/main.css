@@ -86,7 +86,7 @@ body.dark {
 }
 
 .sidebar {
-  width: 250px;
+  width: max(250px, 25vw);
   background-color: var(--primary-color);
   color: white;
   display: flex;
@@ -179,6 +179,14 @@ input:checked + .toggle::after {
   right: 8px;
 }
 
+@media (width < 650px) {
+  .sidebar {
+    transform: translateX(90%);
+  }
+  .main {
+    width: 100%;
+  }
+}
 .main {
   flex: 1;
   padding: 25px;
@@ -382,17 +390,6 @@ canvas {
 }
 
 /* variables for inputs */
-.container {
-  width: 100%;
-  height: 70%;
-  display: flex;
-  justify-content: start;
-  align-items: center;
-  flex-direction: column;
-  gap: 15px;
-  position: relative;
-}
-
 .container .main {
   width: 100%;
   min-height: 30%;
@@ -432,7 +429,7 @@ canvas {
 }
 
 .container .main .search .input .value {
-  width: 80%;
+  width: 70%;
   height: 90%;
 }
 
@@ -1049,4 +1046,145 @@ input[type=text], input[type=number], [type=email], [type=tel], select, textarea
 }
 .box-items.employes form .grid .row .input {
   width: 100%;
+}
+
+.box-items.Warehouse {
+  width: 60%;
+}
+.box-items.Warehouse form {
+  margin-top: 10px;
+}
+.box-items.Warehouse .grid {
+  padding: 10px;
+}
+.box-items.Warehouse .grid .row:nth-child(2) .input {
+  width: 90%;
+}
+.box-items.Warehouse .grid .row .input {
+  width: 90%;
+}
+
+.Report-page {
+  padding: 24px;
+  background: var(--background-color);
+  width: 100%;
+  min-height: calc(100vh - 80px);
+  /* الفلاتر */
+  /* البطاقات */
+  /* الرسم البياني */
+  /* الجدول */
+}
+.Report-page h1 {
+  color: var(--primary-color);
+  margin-bottom: 16px;
+}
+.Report-page .filters {
+  background: var(--card-bg);
+  border: 1px solid var(--border-colorr);
+  border-radius: 12px;
+  padding: 16px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 6px var(--shadow-color);
+}
+.Report-page .filters label {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 4px;
+  display: block;
+}
+.Report-page .filters input,
+.Report-page .filters select {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border-colorr);
+  font-size: 14px;
+}
+.Report-page .filters button {
+  background: var(--primary-color);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  align-self: end;
+}
+.Report-page .filters button:hover {
+  background: var(--primary-light);
+}
+.Report-page .cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.Report-page .card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-colorr);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 4px 6px var(--shadow-color);
+  text-align: center;
+}
+.Report-page .card h3 {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+.Report-page .card p {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--primary-color);
+}
+.Report-page .chart-box {
+  background: var(--card-bg);
+  border: 1px solid var(--border-colorr);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 4px 6px var(--shadow-color);
+  margin-bottom: 24px;
+}
+.Report-page table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--card-bg);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 6px var(--shadow-color);
+}
+.Report-page th {
+  background: var(--primary-color);
+  color: #fff;
+  padding: 12px;
+  text-align: center;
+  font-size: 14px;
+}
+.Report-page td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border-colorr);
+  text-align: center;
+  font-size: 14px;
+}
+.Report-page tr:hover td {
+  background: #eef2ff;
+}
+.Report-page .status-active {
+  background: var(--success-color);
+  color: var(--text-color);
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-weight: 700;
+  display: inline-block;
+}
+.Report-page .status-inactive {
+  background: var(--danger);
+  color: var(--text-color);
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-weight: 700;
+  display: inline-block;
 }/*# sourceMappingURL=main.css.map */

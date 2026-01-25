@@ -21,6 +21,7 @@ class Post
         $this->nameClass['return']=Returns::class;
         $this->nameClass['employees']=Employees::class;
         $this->nameClass['ware']=Warehouses::class;
+        $this->nameClass['report']=Report::class;
         $this->action=$_POST['action'] ?? null ;
         $this->method=$_POST['method'] ?? null;
         $this->method=strtolower($this->method);

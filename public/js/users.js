@@ -6,12 +6,13 @@ const FormData=boxUsers.querySelector('form');
 const username=document.getElementById('username');
 const textUsername=document.getElementById('text-username');
 const btnClose=document.getElementById('Cloes');
+const selectEmployees=document.getElementById('titleEmployees');
 btnClose.addEventListener('click',()=>{
 	boxUsers.classList.remove('active')
 })
 btnAddUsers.addEventListener('click',()=>{
 	boxUsers.classList.add('active')
-	
+	getUser()
 })
 username.addEventListener('focusin',()=>{
 	textUsername.style.color='black'
@@ -38,9 +39,27 @@ username.addEventListener('focusout',(e)=>{
 FormData.addEventListener('submit',(e)=>{
 	e.preventDefault();
 	FormSendData('user','create',null,FormData).then(data=>{
-		console.log(data)
+		
 	})
 });
+function getUser()
+{
+    FormSendData('employees','only').then(data=>{
+      
+       if(Array.isArray(data) && data.length > 0)
+    {
+        selectEmployees.innerHTML=''
+		selectEmployees.innerHTML='<option value="" disabled selected>اختر موظفًا</option>'
+        data.forEach(e=>{
+            let option=document.createElement('option')
+                option.value=e.EmployeeID
+                option.innerHTML=e.FullName
+                selectEmployees.appendChild(option)
+        }
+        )
+    }
+    })
+}
 
 getdate()
 
@@ -162,7 +181,7 @@ class Users
 			const valueUsername=e.target.value.trim();	
 			if(valueUsername.length>0 && valueUsername!=this.Username){
 				const textUsername=userUdate.querySelector('#text-username');
-				console.log(valueUsername)
+				
 				FormSendData('user','checkUsername',[{userName:valueUsername}]).then(data=>{
 					if(data.success)
 						{
@@ -175,20 +194,37 @@ class Users
 				})
 			}
 		})
+
 		
+		FormSendData('employees','only').then(data=>{
+       
+       if(Array.isArray(data) && data.length > 0)
+    {
+       From.titleEmployees.innerHTML=''
+	 
+        data.forEach(e=>{
+            let option=document.createElement('option')
+                option.value=e.EmployeeID
+                option.innerHTML=e.FullName
+					if(e.EmployeeID==this.EmployeeID)
+					{
+						option.selected=true
+					}
+                From.titleEmployees.appendChild(option)
+        }
+        )
+    }
+    })
 		From.addEventListener('submit',(e)=>{
 			e.preventDefault();
-			const formData=new FormData(From);
-			const userData={};
-			formData.forEach((value,key)=>{
-				userData[key]=value;
-			})
-			userData['UserID']=this.UserID;
-			userData['EmployeeID']=this.EmployeeID;
+	
+			
 	
 
 				
-			FormSendData('user','update',[userData]).then(data=>{
+			FormSendData('user','update',[{
+				UserID:this.UserID,
+			}],From).then(data=>{
 			
 				if(data.success){
 					message.classList.add('success')

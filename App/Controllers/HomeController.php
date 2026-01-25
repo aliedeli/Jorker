@@ -47,4 +47,12 @@ class HomeController
     {
         return view('Inventory');
     }
+    public function Warehouses()
+    {
+        return view('Warehouses');
+    }
+    public function Report()
+    {
+        return view('Report');
+    }
 }

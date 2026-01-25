@@ -58,6 +58,11 @@ class Customers extends Models
         Arr::jsonArr($this->where($this->table, [ "CustomerName"=>filter_input(INPUT_POST,'CustomerName',FILTER_SANITIZE_STRING)]));
         
     }
+        public function count()
+    {
+        Arr::jsonArr($this->Read("select count(*) as totalCustomers from  {$this->table} "));
+        
+    }
       public function delete()
     {
             if($this->dele($this->table, 'CustomerID=:CustomerID', $this->CustomerID))

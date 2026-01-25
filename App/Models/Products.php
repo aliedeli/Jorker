@@ -54,16 +54,33 @@ class Products extends Models
       
         
     }
-    
+    public function filter()
+    {
+        $catID= filter_input(INPUT_POST,'catID',FILTER_SANITIZE_NUMBER_INT);
+        Arr::jsonArr($this->where( $this->table, [ "catID"=>$catID]));
+    }
+    public function count()
+    {
+        Arr::jsonArr($this->Read("select count(*) as totalProducts from  {$this->table} "));
+        
+    }
     public function write()
     {
         Arr::jsonArr($this->Read("SELECT *  FROM {$this->table} "));
     }
     public function search()
     {
+
+        $this->query("SELECT * FROM {$this->table} WHERE caID=:catID and ProductName LIKE :search ");
+        $this->bind(':search', '%'.$this->fillable['ProductName'].'%');
+        $this->bind(':catID', $this->fillable['catID']);
+        Arr::jsonArr( $this->fetchAll());
+
         
-        
-        Arr::jsonArr($this->where($this->table, [ "ProductName"=>filter_input(INPUT_POST,'ProductName',FILTER_SANITIZE_STRING)]));
+    }
+    public function getone()
+    {
+        Arr::jsonArr($this->where($this->table, [ "ProductID"=>$this->ProductID  ]));
         
     }
     public function delete()

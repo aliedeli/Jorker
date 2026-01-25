@@ -15,7 +15,7 @@ Session()->start();
     <?php include view_path(). '/partials/AddProduct.php' ?>
     <?php include view_path(). '/partials/EditProduct.php' ?>
             <div class="main">
-                    <div class="search">
+                    <div class="search items">
                         <div class="input">
                             <div class="icon">
                                 <i class="fa-solid fa-magnifying-glass"></i>
@@ -23,6 +23,15 @@ Session()->start();
                             <div class="value">
                                 <input type="text" name="search" id="in-search"></input>
                             </div>
+                             <div class="select-cat-box">
+                        <select name="Cat" id="select-cat">
+                            <option value="">All Categories</option>
+                            <option value="1">Category 1</option>
+                            <option value="2">Category 2</option>
+                            <option value="3">Category 3</option>
+                         
+                        </select>
+                </div>
                         </div>
                 </div>
                 <div class="box-button">

@@ -52,6 +52,9 @@ class Employees extends Models
         }   
     }
 
-
+    public function search()
+    {
+       Arr::jsonArr($this->where($this->table, ['FullName' => $this->allowedFields['FullName']]));
+    }
 
 }

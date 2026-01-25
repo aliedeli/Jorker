@@ -32,6 +32,17 @@ class Orders extends Models
         Arr::jsonArr($this->Read("select * , (select COUNT(*) from OrderDetails where OrderID=Orders.OrderID ) as countOrder  from  {$this->table} join Customers on Orders.CustomerID=Customers.CustomerID "));
         
     }
+
+    public function count()
+    {
+        Arr::jsonArr($this->Read("select count(*) as totalOrders from  {$this->table} "));
+        
+    }
+    public function countMonthlySales()
+    {
+        Arr::jsonArr($this->Read("SELECT SUM(TotalAmount) as monthlySales FROM Orders WHERE MONTH(OrderDate) = MONTH(GETDATE()) AND YEAR(OrderDate) = YEAR(GETDATE()) "));
+        
+    }
    public function insert()
    {
 
@@ -41,11 +52,12 @@ class Orders extends Models
   
         if ($rows == false  ) {
      
+            $this->fillable['OrderID']= $this->OrderID;
        
            if( $this->create($this->table, $this->fillable))
            {    
             
-                $this->items['OrderID']=$this->lastID();
+                $this->items['OrderID']=$this->OrderID;
        
 
                 if($this->create('OrderDetails', $this->items))

@@ -1,18 +1,277 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8" />
+  <title>التقارير - نغم</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #3b82f6;
+      --bg: #f9fafb;
+      --card: #ffffff;
+      --border: #e5e7eb;
+      --text: #111827;
+      --muted: #6b7280;
+      --success: #10b981;
+      --danger: #ef4444;
+      --shadow: rgba(0,0,0,.08);
+    }
+
+    body {
+      margin: 0;
+      font-family: "Cairo", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .container {
+      padding: 24px;
+    }
+
+    h1 {
+      color: var(--primary);
+      margin-bottom: 16px;
+    }
+
+    /* الفلاتر */
+    .filters {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 6px var(--shadow);
+    }
+
+    .filters label {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .filters input,
+    .filters select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 14px;
+    }
+
+    .filters button {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      align-self: end;
+    }
+
+    .filters button:hover {
+      background: var(--primary-light);
+    }
+
+    /* البطاقات */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 4px 6px var(--shadow);
+      text-align: center;
+    }
+
+    .card h3 {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    /* الرسم البياني */
+    .chart-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 4px 6px var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    /* الجدول */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--card);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 6px var(--shadow);
+    }
+
+    th {
+      background: var(--primary);
+      color: #fff;
+      padding: 12px;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+      font-size: 14px;
+    }
+
+    tr:hover td {
+      background: #eef2ff;
+    }
+
+    .status-active {
+      background: var(--success);
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-weight: 700;
+      display: inline-block;
+    }
+
+    .status-inactive {
+      background: var(--danger);
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-weight: 700;
+      display: inline-block;
+    }
+  </style> -->
 </head>
 <body>
-    <script>
-        const user ={name:'kk',age:13}
 
-        for(let key in user)
-        {
-            console.log(key,user[key])
+  <div class="container">
+    <h1>📊 صفحة التقارير</h1>
+
+    <!-- الفلاتر -->
+    <div class="filters">
+      <div>
+        <label>من تاريخ</label>
+        <input type="date" />
+      </div>
+      <div>
+        <label>إلى تاريخ</label>
+        <input type="date" />
+      </div>
+      <div>
+        <label>نوع التقرير</label>
+        <select>
+          <option>المبيعات</option>
+          <option>المخزون</option>
+          <option>العملاء</option>
+          <option>الموردين</option>
+        </select>
+      </div>
+      <button>عرض التقرير</button>
+    </div>
+
+    <!-- ملخص -->
+    <div class="cards">
+      <div class="card">
+        <h3>إجمالي المبيعات</h3>
+        <p>45,200 ر.س</p>
+      </div>
+      <div class="card">
+        <h3>عدد الطلبات</h3>
+        <p>312</p>
+      </div>
+      <div class="card">
+        <h3>أكثر منتج مبيعًا</h3>
+        <p>منتج A</p>
+      </div>
+      <div class="card">
+        <h3>حالة المخزون</h3>
+        <p>مستقر</p>
+      </div>
+    </div>
+
+    <!-- الرسم البياني -->
+    <div class="chart-box">
+      <h3 style="text-align:center;color:var(--primary)">تقرير المبيعات الشهري</h3>
+      <canvas id="reportChart" height="120"></canvas>
+    </div>
+
+    <!-- جدول التقرير -->
+    <table>
+      <thead>
+        <tr>
+          <th>التاريخ</th>
+          <th>الطلب</th>
+          <th>العميل</th>
+          <th>القيمة</th>
+          <th>الحالة</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>2026-01-01</td>
+          <td>#1025</td>
+          <td>أحمد</td>
+          <td>1,250 ر.س</td>
+          <td><span class="status-active">مكتمل</span></td>
+        </tr>
+        <tr>
+          <td>2026-01-02</td>
+          <td>#1026</td>
+          <td>سارة</td>
+          <td>820 ر.س</td>
+          <td><span class="status-inactive">ملغي</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <script>
+    const ctx = document.getElementById('reportChart');
+    new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: ['يناير','فبراير','مارس','أبريل','مايو','يونيو'],
+        datasets: [{
+          label: 'المبيعات (ر.س)',
+          data: [12000, 15000, 18000, 22000, 26000, 30000],
+          backgroundColor: '#3b82f6'
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: { display: false }
         }
-    </script>
+      }
+    });
+  </script>
+
 </body>
 </html>

@@ -1,4 +1,4 @@
-import {FormSendData , message ,paginationView as View,primaryID } from './main.js'
+import {FormSendData , message ,paginationView as View,primaryID ,maskFunction } from './main.js'
 const Tbody=document.getElementById('tbody')
 const OrderDetailTbody=document.getElementById('OrderDetailTbody')
 const in_search=document.getElementById('in-search')
@@ -47,10 +47,11 @@ in_search.addEventListener('input',e=>{
     if(e.target.value !='')
     {
         FormSendData('cust','search',[{
-            CustomerName:e.target.value
+            CustomerName:maskFunction(e.target.value)
         }]).then(data=>{
     if(Array.isArray(data))
     {
+       
         Tbody.innerHTML=''
         data.forEach((e,i)=>{
             let items=new pagination(e,i)
@@ -63,9 +64,23 @@ in_search.addEventListener('input',e=>{
                 items.button()
                 items.displayPage()
         })
+    }else{
+         message.classList.add('warning')
+                                  message.innerHTML='<span>'+'لا توجد بيانات' +'</span>'
+                                  setTimeout(()=>{
+                                      message.classList.remove('warning')  
+                                      
+                                   } ,1000)
+        getdata()
     }
         })
     }else{
+         message.classList.add('warning')
+                 message.innerHTML='<span>'+'لا توجد بيانات' +'</span>'
+                 setTimeout(()=>{
+                         message.classList.remove('warning')  
+                                      
+                         } ,1000)
         getdata()
     }
 })
@@ -116,8 +131,10 @@ intOrderID.addEventListener('input',e=>{
     if(e.target.value !='')
     {
     FormSendData('orders','getOrderID').then(data=>{
-        if(Array.isArray(data) && data.length >0)
+        console.log(data[0].OrderID)
+        if(Array.isArray(data) && data.length >0 && data[0].OrderID != null  )
         {
+            console.log(data)
             setOrder.OrderID= parseInt(data[0].OrderID) 
             e.value=parseInt(data[0].OrderID) 
             getOrderDetails(parseInt(data[0].OrderID) )
@@ -129,11 +146,15 @@ intOrderID.addEventListener('input',e=>{
 function getOrderID()
 {
     FormSendData('orders','getOrderID').then(data=>{
-        if(Array.isArray(data) && data.length >0)
+        if(Array.isArray(data) && data.length >0 && data[0].OrderID != null)
         {
             setOrder.OrderID= parseInt(data[0].OrderID) +1
            intOrderID.value=parseInt(data[0].OrderID) +1
             getOrderDetails(parseInt(data[0].OrderID) +1)
+        }else{
+            setOrder.OrderID= 1
+            intOrderID.value=1
+            getOrderDetails(1)
         }
     })
 }
@@ -335,7 +356,7 @@ class Products{
         this.items={
            OrderID:setOrder.OrderID,
            ProductID:0,
-            Quantity:0,
+            Quantity:1,
             UnitPrice:0,
             Discount:0,
             TotalPrice:0
@@ -355,12 +376,12 @@ class Products{
                 listProducts.parentElement.classList.remove('active')
                 intProduct.value=this.ProductName
                 intPrice.value= parseInt( this.UnitPrice)
-                inQuantity.value='1'
+                inQuantity.value=1
                 this.items.ProductID=this.ProductID
-            
+                this.items.UnitPrice=this.UnitPrice
                 inQuantity.addEventListener('input',e=>{
-                    this.Quantity= parseInt(e.target.value || '1' )
-                    this.items.TotalPrice= this.UnitPrice * this.Quantity
+                    this.items.Quantity= parseInt(e.target.value || 1 )
+                    this.items.TotalPrice= parseInt( this.items.UnitPrice) * this.items.Quantity
                 })
                 getOrderDetails(setOrder.OrderID)
 
@@ -373,21 +394,33 @@ class Products{
     buttonAdd()
     {
         inQuantity.addEventListener('input',e=>{
-            this.Quantity= parseInt(e.target.value || '1' )
+            this.items.Quantity= parseInt(e.target.value || 1 )
             getOrderDetails(setOrder.OrderID)
         })
+        if(this.items.Quantity ==0   )
+        {
+            this.items.Quantity=1
+        }else{
+            this.items.Quantity=this.items.Quantity
+        }
+        this.items.UnitPrice= parseInt( this.items.UnitPrice)
+
         let btnAdd=document.createElement('button')
         btnAdd.classList.add('btn')
             btnAdd.textContent='اضافة الطلب'
             btnAdd.addEventListener('click',e=>{
                 this.items.ProductID=this.ProductID
-                this.items.Quantity=this.Quantity
+                this.items.Quantity=this.items.Quantity
                 this.items.UnitPrice=this.UnitPrice * this.Quantity 
                 
              
                 this.setOrderItem()
                btnAdd.remove()
             })
+            if(boxBtnAddItem.children.length >1)
+            {
+                boxBtnAddItem.removeChild(boxBtnAddItem.lastChild)
+            }
         boxBtnAddItem.appendChild(btnAdd)
     }
     setOrderItem()
@@ -403,7 +436,7 @@ class Products{
             inQuantity.value=''
             intProduct.value=''
             intPrice.value=''
-            this.Quantity=0
+            this.Quantity=1
                   message.classList.add('success')
                      getOrderDetails(setOrder.OrderID)
                      getdata()

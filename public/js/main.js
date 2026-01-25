@@ -117,13 +117,34 @@ export class paginationView
      
     }
     }
+function inputMask(input, maskFunction) {
+    input.addEventListener('input', (event) => {
+        const value = event.target.value;
+        const maskedValue = maskFunction(value);
+        event.target.value = maskedValue;
+    });
+}
 
-
+// Example mask function for phone numbers
+function phoneMask(value) {
+    return value
+        .replace(/\D/g, '') // Remove non-digit characters
+        .replace(/(\d{3})(\d)/, '($1) $2') // Add parentheses around area code
+        .replace(/(\d{3})(\d{1,4})$/, '$1-$2'); // Add hyphen before last four digits
+}
+function maskFunction(value) {
+    return value
+        .replace(/\D/g, '') // Remove non-digit characters
+        .replace(/(\d{3})(\d)/, '$1-$2') // Add hyphen after first three digits
+        .replace(/(\d{3})(\d{1,4})$/, '$1-$2') // Add hyphen before last four digits
+        .replace(/(-{2,})/g, '-'); // Replace multiple hyphens with a single hyphen
+       
+}
 export function primaryID()
 {
     let id= new Date().getTime()
       let newid=id.toString().slice(8)
     return newid
 }
-export { FormSendData ,message};
+export { FormSendData ,message ,maskFunction};
 

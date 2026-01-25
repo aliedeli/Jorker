@@ -1,5 +1,5 @@
     .sidebar {
-      width: 250px;
+      width: max(250px, 25vw);
       background-color: var(--primary-color);
       color: white;
       display: flex;
@@ -91,3 +91,12 @@ input:checked + .toggle::after {
 
 .sun { left: 8px; }
 .moon { right: 8px; }
+@media (width < 650px) {
+  .sidebar{
+    transform: translateX(90%);
+  }
+  .main{
+    width: 100%;
+
+  }
+}

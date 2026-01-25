@@ -31,6 +31,17 @@
         </div>
      </div>
     </div>
+     <div class="row">
+                <div class="input">
+                    <div class="text">
+                      ربط الموظف
+                    </div>
+                    <div class="value">
+                        <select name="EmployeeID" id="titleEmployees" required>
+                        </select>
+                    </div>
+                </div>
+            </div>
         <div class="row">
             <div class="input">
             <div class="text">
